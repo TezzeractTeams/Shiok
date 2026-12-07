@@ -51,7 +51,7 @@ export default function HomePage() {
             {/* Overlaps the bottom of the wordmark and extends down into the orange panel */}
             <Motion
               scale={{ from: 1.0, to: 0.9, mode: "sweep" }}
-              className="absolute left-1/2 top-[54%] z-10 transition-transform duration-100 w-[73%] max-w-[380px] -translate-x-1/2 sm:w-[66%] sm:max-w-[460px] md:top-[54%] md:w-[66%] md:max-w-[600px]"
+              className="absolute left-1/2 top-[54%] z-10 transition-transform duration-100 w-[73%] max-w-[380px] -translate-x-1/2 sm:w-[66%] sm:max-w-[460px] md:top-[54%] md:w-[70%] md:max-w-[680px]"
             >
               <div className="relative aspect-square w-full rounded-full drop-shadow-[0_20px_35px_rgba(0,0,0,0.25)]">
                 <img
