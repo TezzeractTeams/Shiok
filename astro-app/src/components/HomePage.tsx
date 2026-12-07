@@ -78,7 +78,7 @@ export default function HomePage() {
       <section className="relative z-0 px-[10px] pb-16 pt-[52px] sm:px-6 sm:pt-[76px] md:px-10 md:pt-[80px]">
         <div className="mx-auto max-w-[1280px] rounded-[35px] bg-orange px-6 pb-10 pt-[155px] text-white sm:px-10 sm:pt-[270px] md:px-12 md:pb-11 md:pt-[110px]">
           <div className="grid gap-8 md:grid-cols-[1fr_500px_1fr] md:items-center">
-            <h1 className="font-script text-[46px] leading-[1.08] sm:text-[60px] md:text-[72px]">
+            <h1 className="text-center font-script text-[46px] leading-[1.08] sm:text-[60px] md:text-left md:text-[72px]">
               Authentic
               <br />
               Singapore
