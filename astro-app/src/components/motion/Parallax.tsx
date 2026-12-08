@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // Empirical px-per-speed-unit used to translate Elementor's arbitrary
 // "speed" slider values (as read from the live site's data-settings) into
@@ -8,6 +8,24 @@ import { useRef, type ReactNode } from "react";
 // elements (a speed of 2.5 should drift noticeably more than 0.25) rather
 // than exact px-for-px parity.
 const SPEED_PX = 26;
+
+// The live site's Elementor scroll effects (translate/rotate/scale) are
+// configured desktop-only: on mobile, sections scroll as plain rigid blocks
+// with no drift. Matching that avoids both the behavior mismatch and the
+// shadow-smearing artifact these transforms caused on mobile Safari.
+const DESKTOP_QUERY = "(min-width: 768px)";
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia(DESKTOP_QUERY);
+    const update = () => setIsDesktop(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
+  return isDesktop;
+}
 
 type ScaleMode = "sweep" | "bump";
 
@@ -37,6 +55,7 @@ export default function Motion({
   scale,
 }: MotionProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const isDesktop = useIsDesktop();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -45,14 +64,18 @@ export default function Motion({
   const y = useTransform(
     scrollYProgress,
     [0, 1],
-    translateY ? [-translateY * SPEED_PX, translateY * SPEED_PX] : [0, 0],
+    translateY && isDesktop ? [-translateY * SPEED_PX, translateY * SPEED_PX] : [0, 0],
   );
   const x = useTransform(
     scrollYProgress,
     [0, 1],
-    translateX ? [-translateX * SPEED_PX, translateX * SPEED_PX] : [0, 0],
+    translateX && isDesktop ? [-translateX * SPEED_PX, translateX * SPEED_PX] : [0, 0],
   );
-  const rotateZ = useTransform(scrollYProgress, [0, 1], rotate ? [-rotate, rotate] : [0, 0]);
+  const rotateZ = useTransform(
+    scrollYProgress,
+    [0, 1],
+    rotate && isDesktop ? [-rotate, rotate] : [0, 0],
+  );
 
   const start = (scale?.rangeStart ?? 0) / 100;
   const end = (scale?.rangeEnd ?? 100) / 100;
@@ -60,7 +83,7 @@ export default function Motion({
   const scaleValue = useTransform(
     scrollYProgress,
     mode === "bump" ? [0, 0.5, 1] : [start, end],
-    scale
+    scale && isDesktop
       ? mode === "bump"
         ? [scale.from, scale.to, scale.from]
         : [scale.from, scale.to]
