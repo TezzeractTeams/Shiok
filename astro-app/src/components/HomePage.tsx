@@ -177,7 +177,7 @@ export default function HomePage() {
       </section>
 
       {/* Menu */}
-      <section ref={menuRef} className="px-6 pt-12 pb-16 md:px-10">
+      <section ref={menuRef} className="px-0 pt-12 pb-16 md:px-10">
         <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[35px] bg-orange px-6 pb-6 pt-16 text-white sm:px-10 md:px-14 md:pb-[306px]">
           <Motion
             scale={{ from: 1, to: 1.4, mode: "sweep", rangeStart: 25, rangeEnd: 85 }}
@@ -246,7 +246,7 @@ export default function HomePage() {
         </div>
 
         {/* Mobile: third item overlapping the cut, then the button */}
-        <div className="relative z-20 -mt-8 px-0 md:hidden">
+        <div className="relative z-20 -mt-8 px-6 md:hidden">
           <div className="flex items-start gap-4 text-orange">
             <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full shadow-lg">
               <img
