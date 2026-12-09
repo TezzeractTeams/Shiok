@@ -1,4 +1,3 @@
-import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Motion, { ParallaxScale } from "@/components/motion/Parallax";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
@@ -11,12 +10,6 @@ import {
 
 export default function HomePage() {
   const menuRef = useRef<HTMLElement>(null);
-  const { scrollYProgress: menuProgress } = useScroll({
-    target: menuRef,
-    offset: ["start end", "end start"],
-  });
-  const menuTextY = useTransform(menuProgress, [0, 1], [-82, 52]);
-  const menuTextYMirror = useTransform(menuProgress, [0, 1], [82, -52]);
 
   return (
     <>
@@ -179,14 +172,13 @@ export default function HomePage() {
       {/* Menu */}
       <section ref={menuRef} className="px-0 pt-12 pb-16 md:px-10">
         <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[35px] bg-orange px-6 pb-6 pt-16 text-white sm:px-10 md:px-14 md:pb-[306px]">
-          <Motion
-            scale={{ from: 1, to: 1.4, mode: "sweep", rangeStart: 25, rangeEnd: 85 }}
+          <div
             className="pointer-events-none absolute right-[4%] bottom-[26%] -rotate-6 select-none whitespace-nowrap text-right font-script text-[4rem] leading-[0.9] text-white/5 sm:text-[6rem] md:text-[8.25rem]"
           >
             Singaporean
             <br />
             Delicacy
-          </Motion>
+          </div>
           <div className="relative z-10">
             <Motion translateY={0.01} className="text-center">
               <h2 className="font-script text-[70px] sm:text-[85px] md:text-[96px]">Menu</h2>
@@ -274,9 +266,8 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto -mt-[180px] hidden max-w-[1200px] md:-mt-[276px] md:block">
           <div className="grid gap-10 sm:grid-cols-3">
             {MENU_HIGHLIGHTS.map((item, i) => (
-              <motion.div
+              <div
                 key={item.title}
-                style={{ y: i === 0 ? menuTextY : i === 2 ? menuTextYMirror : 0 }}
                 className={`text-center ${
                   i === 0
                     ? "md:-mt-[250px]"
@@ -286,16 +277,13 @@ export default function HomePage() {
                 }`}
               >
                 <div className={`mx-auto h-48 w-48 sm:h-56 sm:w-56 md:h-60 md:w-60 ${i === 1 ? "scale-[0.92]" : ""}`}>
-                  <Motion
-                    scale={{ from: 0.946, to: 1.046, mode: "sweep" }}
-                    className="relative h-full w-full overflow-hidden rounded-full drop-shadow-xl"
-                  >
+                  <div className="relative h-full w-full overflow-hidden rounded-full drop-shadow-xl">
                     <img
                       src={item.image}
                       alt={item.title}
                       className="absolute inset-0 h-full w-full object-contain"
                     />
-                  </Motion>
+                  </div>
                 </div>
                 <h3 className="mt-4 font-sans text-[21px] font-semibold text-orange">
                   {item.title}
@@ -303,7 +291,7 @@ export default function HomePage() {
                 <p className="mx-auto mt-2 max-w-xs text-base leading-6 text-orange">
                   {item.description}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
