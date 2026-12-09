@@ -84,8 +84,8 @@ export default function HomePage() {
               Singapore
             </h1>
             <div className="hidden md:block" aria-hidden="true" />
-            <div className="flex md:justify-end">
-              <p className="max-w-[310px] text-left text-[15px] leading-[23px] text-white/95 md:text-right md:leading-[24px]">
+            <div className="flex justify-center md:justify-end">
+              <p className="max-w-[310px] text-center text-[15px] leading-[23px] text-white/95 md:text-right md:leading-[24px]">
                 Indulge your senses in the vibrant flavours of Singapore
                 right here in Colombo. We bring you an authentic and
                 delightful culinary journey that captures the essence of
