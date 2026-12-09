@@ -277,13 +277,16 @@ export default function HomePage() {
                 }`}
               >
                 <div className={`mx-auto h-48 w-48 sm:h-56 sm:w-56 md:h-60 md:w-60 ${i === 1 ? "scale-[0.92]" : ""}`}>
-                  <div className="relative h-full w-full overflow-hidden rounded-full drop-shadow-xl">
+                  <Motion
+                    scale={{ from: 0.946, to: 1.046, mode: "sweep" }}
+                    className="relative h-full w-full overflow-hidden rounded-full drop-shadow-xl"
+                  >
                     <img
                       src={item.image}
                       alt={item.title}
                       className="absolute inset-0 h-full w-full object-contain"
                     />
-                  </div>
+                  </Motion>
                 </div>
                 <h3 className="mt-4 font-sans text-[21px] font-semibold text-orange">
                   {item.title}
