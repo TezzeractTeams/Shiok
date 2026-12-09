@@ -212,61 +212,46 @@ export default function HomePage() {
               </a>
             </div>
 
-            {/* Mobile: Noodles (text only), then Fried Rice / Rice (text + image) */}
-            <div className="mt-10 space-y-8 md:hidden">
-              <div>
-                <h3 className="font-sans text-[19px] font-semibold">{MENU_HIGHLIGHTS[0].title}</h3>
-                <p className="mt-2 text-sm leading-6 text-white/95">{MENU_HIGHLIGHTS[0].description}</p>
-              </div>
-              <div className="flex flex-row-reverse items-start gap-4">
-                <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full shadow-lg">
-                  <img
-                    src={MENU_HIGHLIGHTS[1].image}
-                    alt={MENU_HIGHLIGHTS[1].title}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
+            {/* Mobile: zigzag image + text rows for all three items */}
+            <div className="mt-10 space-y-10 md:hidden">
+              {MENU_HIGHLIGHTS.map((item, i) => (
+                <div
+                  key={item.title}
+                  className={`flex items-start gap-4 ${i % 2 === 1 ? "flex-row-reverse" : ""}`}
+                >
+                  <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full shadow-lg">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-sans text-[19px] font-semibold">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-white/95">{item.description}</p>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-sans text-[19px] font-semibold">{MENU_HIGHLIGHTS[1].title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/95">{MENU_HIGHLIGHTS[1].description}</p>
-                </div>
-              </div>
+              ))}
+            </div>
+
+            <div className="mt-10 flex justify-center md:hidden">
+              <a
+                href="/shop"
+                className="rounded-[15px] border-[1.5px] border-cream px-[50px] py-[13px] text-base font-normal text-cream transition-colors duration-300 hover:bg-cream hover:text-orange"
+              >
+                Explore the Menu
+              </a>
             </div>
           </div>
-          {/* Diagonal cream divider */}
+          {/* Diagonal cream divider (desktop only) */}
           <svg
             viewBox="0 0 1280 420"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-0 left-0 h-[120px] w-full md:h-[400px]"
+            className="pointer-events-none absolute bottom-0 left-0 hidden h-[400px] w-full md:block"
             aria-hidden="true"
           >
             <polygon points="0,0 1280,420 0,420" fill="#fff4ee" />
           </svg>
-        </div>
-
-        {/* Mobile: third item overlapping the cut, then the button */}
-        <div className="relative z-20 -mt-6 px-0 md:hidden">
-          <div className="flex items-start gap-4 text-orange">
-            <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full shadow-lg">
-              <img
-                src={MENU_HIGHLIGHTS[2].image}
-                alt={MENU_HIGHLIGHTS[2].title}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-sans text-[19px] font-semibold">{MENU_HIGHLIGHTS[2].title}</h3>
-              <p className="mt-2 text-sm leading-6">{MENU_HIGHLIGHTS[2].description}</p>
-            </div>
-          </div>
-          <div className="mt-8 flex justify-center">
-            <a
-              href="/shop"
-              className="rounded-[15px] border-[1.5px] border-orange px-[50px] py-[13px] text-base font-normal text-orange transition-colors duration-300 hover:bg-orange hover:text-cream"
-            >
-              Explore the Menu
-            </a>
-          </div>
         </div>
 
         {/* Desktop: staggered category plates sitting along the diagonal cut */}
