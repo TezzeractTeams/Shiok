@@ -110,7 +110,32 @@ export default function HomePage() {
           <h2 className="text-center font-script text-[52px] text-orange sm:text-[70px] md:text-[96px]">
             Visit us
           </h2>
-          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Mobile: full-width photo on top, centered text below */}
+          <div className="mt-10 grid gap-y-14 sm:hidden">
+            {OUTLETS.map((outlet) => (
+              <div key={outlet.name} className="text-center">
+                <Motion className="relative h-[300px] w-full overflow-hidden rounded-[24px] shadow-md">
+                  <img
+                    src={outlet.image}
+                    alt={outlet.name}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </Motion>
+                <h3 className="mt-6 font-sans text-[21px] font-semibold leading-snug text-orange">
+                  {outlet.name}
+                </h3>
+                <p className="font-sans text-[21px] font-normal text-orange">
+                  {outlet.subtitle}
+                </p>
+                <p className="mx-auto mt-3 max-w-xs text-base leading-6 text-orange">
+                  {outlet.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet/desktop: thumbnail + text in a grid */}
+          <div className="mt-10 hidden gap-x-8 gap-y-12 sm:grid sm:grid-cols-2 lg:grid-cols-3">
             {OUTLETS.map((outlet, i) => (
               <div key={outlet.name} className="flex items-start gap-5">
                 <div className="relative h-36 w-36 shrink-0 sm:h-[182px] sm:w-[182px]">
