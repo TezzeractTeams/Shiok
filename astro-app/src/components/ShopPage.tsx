@@ -11,7 +11,7 @@ export default function ShopPage() {
     <div className="px-6 py-[19px] md:px-10">
       <div className="mx-auto max-w-[1300px] rounded-[35px] bg-cream px-6 py-16 shadow-[0_0_40px_rgba(122,64,20,0.08)] md:px-[50px]">
         <section className="pb-10">
-          <div className="grid md:grid-cols-[380px_1fr] md:items-start">
+          <div className="grid text-center md:grid-cols-[380px_1fr] md:items-start md:text-left">
             <h1 className="font-script text-[90px] leading-none text-orange sm:text-[105px] md:text-[119px]">
               Menu
             </h1>
@@ -24,7 +24,7 @@ export default function ShopPage() {
                 innovative fusion creations, each dish is crafted with
                 passion and authenticity.
               </p>
-              <div className="mt-[34px] flex flex-wrap gap-5">
+              <div className="mt-[34px] flex flex-wrap justify-center gap-5 md:justify-start">
                 {MENU_CATEGORIES.map((cat) => (
                   <a key={cat.id} href={`#${cat.id}`} className={pillClass}>
                     {cat.title}

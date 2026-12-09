@@ -9,11 +9,11 @@ export default function ContactPage() {
     >
       <div className="relative mx-auto grid max-w-[1172px] grid-cols-1 gap-[92px] lg:-translate-x-[9px] lg:grid-cols-[658px_1fr]">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-[43px]">
-            <h1 className="relative top-[35px] font-script text-[56px] leading-none text-orange md:text-[72px]">
+          <div className="flex flex-col items-center gap-[22px] text-center md:flex-row md:flex-wrap md:items-center md:gap-[43px] md:text-left">
+            <h1 className="font-script text-[56px] leading-none text-orange md:relative md:top-[35px] md:text-[72px]">
               Contact us
             </h1>
-            <div className="relative top-[26px] ml-auto flex gap-[43px] md:mr-[56px]">
+            <div className="flex gap-[43px] md:relative md:top-[26px] md:ml-auto md:mr-[56px]">
               <a
                 href={SITE.facebook}
                 target="_blank"
