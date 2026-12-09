@@ -153,7 +153,7 @@ export default function HomePage() {
 
       {/* Menu */}
       <section ref={menuRef} className="px-6 pt-12 pb-16 md:px-10">
-        <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[35px] bg-orange px-6 pt-16 pb-64 text-white sm:px-10 md:px-14 md:pb-[306px]">
+        <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[35px] bg-orange px-6 pb-6 pt-16 text-white sm:px-10 md:px-14 md:pb-[306px]">
           <Motion
             scale={{ from: 1, to: 1.4, mode: "sweep", rangeStart: 25, rangeEnd: 85 }}
             className="pointer-events-none absolute right-[4%] bottom-[26%] -rotate-6 select-none whitespace-nowrap text-right font-script text-[4rem] leading-[0.9] text-white/5 sm:text-[6rem] md:text-[8.25rem]"
@@ -166,7 +166,9 @@ export default function HomePage() {
             <Motion translateY={0.01} className="text-center">
               <h2 className="font-script text-[70px] sm:text-[85px] md:text-[96px]">Menu</h2>
             </Motion>
-            <div className="mt-4 text-right md:pl-[300px] md:pr-[100px]">
+
+            {/* Desktop: intro paragraph + button */}
+            <div className="mt-4 hidden text-right md:block md:pl-[300px] md:pr-[100px]">
               <Motion translateX={2}>
                 <p className="text-base leading-6">
                   At Shiok, we take pride in presenting a rich tapestry of
@@ -184,20 +186,63 @@ export default function HomePage() {
                 Explore our Menu
               </a>
             </div>
+
+            {/* Mobile: zigzag items (first two, inside the orange panel) */}
+            <div className="mt-10 space-y-8 md:hidden">
+              {MENU_HIGHLIGHTS.slice(0, 2).map((item, i) => (
+                <div
+                  key={item.title}
+                  className={`flex items-center gap-4 ${i % 2 === 1 ? "flex-row-reverse text-right" : ""}`}
+                >
+                  <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full shadow-lg">
+                    <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-sans text-[19px] font-semibold">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-white/95">{item.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
           {/* Diagonal cream divider */}
           <svg
             viewBox="0 0 1280 420"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-0 left-0 h-[260px] w-full md:h-[400px]"
+            className="pointer-events-none absolute bottom-0 left-0 h-[120px] w-full md:h-[400px]"
             aria-hidden="true"
           >
             <polygon points="0,0 1280,420 0,420" fill="#fff4ee" />
           </svg>
         </div>
 
-        {/* Staggered category plates sitting along the diagonal cut */}
-        <div className="relative z-10 mx-auto -mt-[180px] max-w-[1200px] md:-mt-[276px]">
+        {/* Mobile: third item overlapping the cut, then the button */}
+        <div className="relative z-20 -mt-6 px-0 md:hidden">
+          <div className="flex items-center gap-4 text-orange">
+            <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full shadow-lg">
+              <img
+                src={MENU_HIGHLIGHTS[2].image}
+                alt={MENU_HIGHLIGHTS[2].title}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-sans text-[19px] font-semibold">{MENU_HIGHLIGHTS[2].title}</h3>
+              <p className="mt-2 text-sm leading-6">{MENU_HIGHLIGHTS[2].description}</p>
+            </div>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <a
+              href="/shop"
+              className="rounded-[15px] border-[1.5px] border-orange px-[50px] py-[13px] text-base font-normal text-orange transition-colors duration-300 hover:bg-orange hover:text-cream"
+            >
+              Explore the Menu
+            </a>
+          </div>
+        </div>
+
+        {/* Desktop: staggered category plates sitting along the diagonal cut */}
+        <div className="relative z-10 mx-auto -mt-[180px] hidden max-w-[1200px] md:-mt-[276px] md:block">
           <div className="grid gap-10 sm:grid-cols-3">
             {MENU_HIGHLIGHTS.map((item, i) => (
               <motion.div
@@ -266,7 +311,7 @@ export default function HomePage() {
                 />
               </Motion>
             </Motion>
-            <div className="space-y-5 md:pl-5 md:pr-10">
+            <div className="space-y-5 text-center md:pl-5 md:pr-10 md:text-left">
               <p className="text-base leading-6">
                 Established in 2018, Shiok Singaporean is a culinary
                 destination that brings the authentic flavors of Singapore to
@@ -296,84 +341,151 @@ export default function HomePage() {
       {/* Follow us */}
       <section className="px-6 py-16 md:px-10 md:py-20">
         <div className="mx-auto max-w-[1300px]">
-          {/* Row 1 */}
-          <div className="grid items-center gap-6 md:grid-cols-12">
-            <div className="md:col-span-6">
-              <h2 className="text-center font-script text-[55px] text-orange sm:text-[75px] md:text-[96px]">
-                Follow us
-              </h2>
-              <div className="mx-auto mt-8 max-w-[260px] space-y-5 font-sans text-[26px] font-light text-orange md:text-[30px]">
-                <a
-                  href={SITE.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between"
+          {/* Desktop mosaic */}
+          <div className="hidden md:block">
+            {/* Row 1 */}
+            <div className="grid items-center gap-6 md:grid-cols-12">
+              <div className="md:col-span-6">
+                <h2 className="text-center font-script text-[55px] text-orange sm:text-[75px] md:text-[96px]">
+                  Follow us
+                </h2>
+                <div className="mx-auto mt-8 max-w-[260px] space-y-5 font-sans text-[26px] font-light text-orange md:text-[30px]">
+                  <a
+                    href={SITE.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center justify-between"
+                  >
+                    <span>Instagram</span>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="text-orange transition-transform duration-300 group-hover:scale-110">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </a>
+                  <a
+                    href={SITE.facebook}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center justify-between"
+                  >
+                    <span>Facebook</span>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" className="text-orange transition-transform duration-300 group-hover:scale-110">
+                      <path d="M13.5 9H15V6h-1.5C11.6 6 10 7.6 10 9.5V11H8v3h2v7h3v-7h2.1l.4-3H13v-1.1c0-.5.4-.9.9-.9z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div className="md:col-span-3">
+                <Motion
+                  scale={{ from: 1, to: 1.06, mode: "sweep", rangeStart: 20, rangeEnd: 80 }}
+                  className="relative h-[430px] overflow-hidden rounded-[15px] shadow-lg"
                 >
-                  <span>Instagram</span>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="text-orange transition-transform duration-300 group-hover:scale-110">
-                    <rect x="2" y="2" width="20" height="20" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                  </svg>
-                </a>
-                <a
-                  href={SITE.facebook}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between"
+                  <img src={GALLERY_PHOTOS[0]} alt="Shiok food" className="h-full w-full object-cover" />
+                </Motion>
+              </div>
+              <div className="md:col-span-3">
+                <Motion
+                  scale={{ from: 1, to: 1.06, mode: "sweep", rangeStart: 20, rangeEnd: 80 }}
+                  className="relative h-[430px] overflow-hidden rounded-[15px] shadow-lg"
                 >
-                  <span>Facebook</span>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" className="text-orange transition-transform duration-300 group-hover:scale-110">
-                    <path d="M13.5 9H15V6h-1.5C11.6 6 10 7.6 10 9.5V11H8v3h2v7h3v-7h2.1l.4-3H13v-1.1c0-.5.4-.9.9-.9z" />
-                  </svg>
-                </a>
+                  <img src={GALLERY_PHOTOS[1]} alt="Shiok food" className="h-full w-full object-cover" />
+                </Motion>
               </div>
             </div>
-            <div className="md:col-span-3">
-              <Motion
-                scale={{ from: 1, to: 1.06, mode: "sweep", rangeStart: 20, rangeEnd: 80 }}
-                className="relative h-[340px] overflow-hidden rounded-[15px] shadow-lg md:h-[430px]"
-              >
-                <img src={GALLERY_PHOTOS[0]} alt="Shiok food" className="h-full w-full object-cover" />
-              </Motion>
-            </div>
-            <div className="md:col-span-3">
-              <Motion
-                scale={{ from: 1, to: 1.06, mode: "sweep", rangeStart: 20, rangeEnd: 80 }}
-                className="relative h-[340px] overflow-hidden rounded-[15px] shadow-lg md:h-[430px]"
-              >
-                <img src={GALLERY_PHOTOS[1]} alt="Shiok food" className="h-full w-full object-cover" />
-              </Motion>
+
+            {/* Floating Shiok! script overlay across the mosaic */}
+            <ParallaxScale
+              range={[0.92, 1.08]}
+              mode="sweep"
+              className="pointer-events-none relative z-10 -my-[140px] mx-auto w-[72%] max-w-[800px] select-none"
+            >
+              <img
+                src="/wp-content/uploads/2023/11/Group-67.webp"
+                alt=""
+                className="h-auto w-full object-contain drop-shadow"
+              />
+            </ParallaxScale>
+
+            {/* Row 2 */}
+            <div className="grid gap-6 md:grid-cols-12">
+              <div className="md:col-span-3">
+                <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[416px] overflow-hidden rounded-[15px] shadow-lg">
+                  <img src={GALLERY_PHOTOS[2]} alt="Shiok food" className="h-full w-full object-cover" />
+                </Motion>
+              </div>
+              <div className="md:col-span-3">
+                <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[416px] overflow-hidden rounded-[15px] shadow-lg">
+                  <img src={GALLERY_PHOTOS[3]} alt="Shiok food" className="h-full w-full object-cover" />
+                </Motion>
+              </div>
+              <div className="md:col-span-6">
+                <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[416px] overflow-hidden rounded-[15px] shadow-lg">
+                  <img src={GALLERY_PHOTOS[4]} alt="Shiok food" className="h-full w-full object-cover" />
+                </Motion>
+              </div>
             </div>
           </div>
 
-          {/* Floating Shiok! script overlay across the mosaic */}
-          <ParallaxScale
-            range={[0.92, 1.08]}
-            mode="sweep"
-            className="pointer-events-none relative z-10 -my-10 mx-auto w-[85%] max-w-[800px] select-none md:-my-[140px] md:w-[72%]"
-          >
-            <img
-              src="/wp-content/uploads/2023/11/Group-67.webp"
-              alt=""
-              className="h-auto w-full object-contain drop-shadow"
-            />
-          </ParallaxScale>
+          {/* Mobile: heading, links, then a flattened 2-up / full / 2-up gallery */}
+          <div className="md:hidden">
+            <h2 className="text-center font-script text-[55px] text-orange sm:text-[75px]">
+              Follow us
+            </h2>
+            <div className="mx-auto mt-8 max-w-[260px] space-y-5 font-sans text-[26px] font-light text-orange">
+              <a
+                href={SITE.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between"
+              >
+                <span>Instagram</span>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="text-orange transition-transform duration-300 group-hover:scale-110">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a
+                href={SITE.facebook}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between"
+              >
+                <span>Facebook</span>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" className="text-orange transition-transform duration-300 group-hover:scale-110">
+                  <path d="M13.5 9H15V6h-1.5C11.6 6 10 7.6 10 9.5V11H8v3h2v7h3v-7h2.1l.4-3H13v-1.1c0-.5.4-.9.9-.9z" />
+                </svg>
+              </a>
+            </div>
 
-          {/* Row 2 */}
-          <div className="grid gap-6 md:grid-cols-12">
-            <div className="md:col-span-3">
-              <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[320px] overflow-hidden rounded-[15px] shadow-lg md:h-[416px]">
+            <div className="mt-10 grid grid-cols-2 gap-4">
+              <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[170px] overflow-hidden rounded-[15px] shadow-lg">
+                <img src={GALLERY_PHOTOS[0]} alt="Shiok food" className="h-full w-full object-cover" />
+              </Motion>
+              <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[170px] overflow-hidden rounded-[15px] shadow-lg">
+                <img src={GALLERY_PHOTOS[1]} alt="Shiok food" className="h-full w-full object-cover" />
+              </Motion>
+            </div>
+
+            <div className="relative mt-4 h-[300px] overflow-hidden rounded-[15px] shadow-lg">
+              <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="absolute inset-0">
                 <img src={GALLERY_PHOTOS[2]} alt="Shiok food" className="h-full w-full object-cover" />
               </Motion>
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
+                <img
+                  src="/wp-content/uploads/2023/11/Group-67.webp"
+                  alt="Shiok!"
+                  className="w-[80%] select-none object-contain drop-shadow"
+                />
+              </div>
             </div>
-            <div className="md:col-span-3">
-              <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[320px] overflow-hidden rounded-[15px] shadow-lg md:h-[416px]">
+
+            <div className="mt-4 grid grid-cols-2 gap-4">
+              <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[170px] overflow-hidden rounded-[15px] shadow-lg">
                 <img src={GALLERY_PHOTOS[3]} alt="Shiok food" className="h-full w-full object-cover" />
               </Motion>
-            </div>
-            <div className="md:col-span-6">
-              <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[320px] overflow-hidden rounded-[15px] shadow-lg md:h-[416px]">
+              <Motion scale={{ from: 1, to: 1.06, mode: "sweep" }} className="relative h-[170px] overflow-hidden rounded-[15px] shadow-lg">
                 <img src={GALLERY_PHOTOS[4]} alt="Shiok food" className="h-full w-full object-cover" />
               </Motion>
             </div>

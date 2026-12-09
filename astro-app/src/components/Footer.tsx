@@ -39,7 +39,7 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col items-center text-center md:block md:text-left">
-            <ul className="space-y-3 font-sans text-base font-normal text-orange">
+            <ul className="hidden space-y-3 font-sans text-base font-normal text-orange md:block">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
@@ -51,7 +51,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 font-heading text-[19px] font-semibold text-orange">
+            <p className="font-heading text-[19px] font-semibold text-orange md:mt-8">
               Connect with us
             </p>
             <div className="mt-3 flex justify-center gap-5 md:justify-start">
@@ -89,12 +89,9 @@ export default function Footer() {
 
           <div className="text-center md:text-left">
             <p className="font-sans text-[20px] font-semibold text-orange">Visit Us</p>
-            <ul className="mt-4 space-y-5">
+            <ul className="mt-4 space-y-5 text-left">
               {VISIT_US.map((item) => (
-                <li
-                  key={item.address}
-                  className="flex flex-col items-center gap-1 text-center md:flex-row md:items-start md:gap-3 md:text-left"
-                >
+                <li key={item.address} className="flex items-start gap-3">
                   <svg
                     className="mt-1 shrink-0 text-orange"
                     width="16"
@@ -107,7 +104,7 @@ export default function Footer() {
                     <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
-                  <div className="grid flex-1 grid-cols-1 items-center gap-1 text-sm text-orange/90 md:grid-cols-[1fr_auto] md:gap-4">
+                  <div className="grid flex-1 grid-cols-[1fr_auto] items-center gap-4 text-sm text-orange/90">
                     <span>{item.address}</span>
                     <a href="tel:+94770188889" className="whitespace-nowrap font-normal text-orange">
                       {item.phone}
