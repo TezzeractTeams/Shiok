@@ -187,22 +187,25 @@ export default function HomePage() {
               </a>
             </div>
 
-            {/* Mobile: zigzag items (first two, inside the orange panel) */}
+            {/* Mobile: Noodles (text only), then Fried Rice / Rice (text + image) */}
             <div className="mt-10 space-y-8 md:hidden">
-              {MENU_HIGHLIGHTS.slice(0, 2).map((item, i) => (
-                <div
-                  key={item.title}
-                  className={`flex items-start gap-4 ${i % 2 === 1 ? "flex-row-reverse text-right" : ""}`}
-                >
-                  <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full shadow-lg">
-                    <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-sans text-[19px] font-semibold">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-white/95">{item.description}</p>
-                  </div>
+              <div>
+                <h3 className="font-sans text-[19px] font-semibold">{MENU_HIGHLIGHTS[0].title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/95">{MENU_HIGHLIGHTS[0].description}</p>
+              </div>
+              <div className="flex flex-row-reverse items-start gap-4">
+                <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full shadow-lg">
+                  <img
+                    src={MENU_HIGHLIGHTS[1].image}
+                    alt={MENU_HIGHLIGHTS[1].title}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
                 </div>
-              ))}
+                <div className="flex-1">
+                  <h3 className="font-sans text-[19px] font-semibold">{MENU_HIGHLIGHTS[1].title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/95">{MENU_HIGHLIGHTS[1].description}</p>
+                </div>
+              </div>
             </div>
           </div>
           {/* Diagonal cream divider */}
