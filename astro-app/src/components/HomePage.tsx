@@ -213,13 +213,13 @@ export default function HomePage() {
             </div>
 
             {/* Mobile: zigzag items (first two, inside the orange panel) */}
-            <div className="mt-10 space-y-10 pb-36 md:hidden">
+            <div className="mt-10 space-y-10 pb-28 md:hidden">
               {MENU_HIGHLIGHTS.slice(0, 2).map((item, i) => (
                 <div
                   key={item.title}
                   className={`flex items-start gap-4 ${i % 2 === 1 ? "flex-row-reverse" : ""}`}
                 >
-                  <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full shadow-lg">
+                  <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full shadow-lg">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -248,7 +248,7 @@ export default function HomePage() {
         {/* Mobile: third item overlapping the cut, then the button */}
         <div className="relative z-20 -mt-8 px-0 md:hidden">
           <div className="flex items-start gap-4 text-orange">
-            <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full shadow-lg">
+            <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full shadow-lg">
               <img
                 src={MENU_HIGHLIGHTS[2].image}
                 alt={MENU_HIGHLIGHTS[2].title}

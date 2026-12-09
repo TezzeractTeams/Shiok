@@ -84,13 +84,13 @@ export const MENU_HIGHLIGHTS = [
   {
     title: "Noodles",
     description:
-      "Savor the artistry of our noodle dishes, where traditional recipes meet contemporary flair. From fragrant Laksa to the ever-popular Soy Sauce Chicken Noodle, our Noodles section promises a delightful exploration of textures and tastes that Singapore is renowned for.",
+      "From fragrant Laksa to the ever-popular Soy Sauce Chicken Noodle, our Noodles section promises a delightful exploration of textures and tastes that Singapore is renowned for.",
     image: "/wp-content/uploads/2024/02/Shiok-Soy-Sause-Chicken-Noodles.webp",
   },
   {
-    title: "Fried Rice / Rice",
+    title: "Fried Rice & Rice",
     description:
-      "Indulge in the comfort of perfectly cooked rice dishes that embody the spirit of Singapore. From our special Hainanese Chicken Rice to Nasi Lemak, our Rice selection offers a delectable journey into the heart of Singaporean culinary traditions.",
+      "From our special Hainanese Chicken Rice to Nasi Lemak, our Rice selection offers a delectable journey into the heart of Singaporean culinary traditions.",
     image: "/wp-content/uploads/2024/04/Shiok-Seafood-Laksa-Rice.webp",
   },
   {
