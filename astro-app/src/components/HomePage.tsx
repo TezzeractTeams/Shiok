@@ -266,8 +266,9 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto -mt-[180px] hidden max-w-[1200px] md:-mt-[276px] md:block">
           <div className="grid gap-10 sm:grid-cols-3">
             {MENU_HIGHLIGHTS.map((item, i) => (
-              <div
+              <Motion
                 key={item.title}
+                translateY={i === 0 ? -1 : i === 2 ? 1 : undefined}
                 className={`text-center ${
                   i === 0
                     ? "md:-mt-[250px]"
@@ -294,7 +295,7 @@ export default function HomePage() {
                 <p className="mx-auto mt-2 max-w-xs text-base leading-6 text-orange">
                   {item.description}
                 </p>
-              </div>
+              </Motion>
             ))}
           </div>
         </div>
