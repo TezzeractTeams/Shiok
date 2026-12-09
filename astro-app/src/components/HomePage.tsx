@@ -192,7 +192,7 @@ export default function HomePage() {
               {MENU_HIGHLIGHTS.slice(0, 2).map((item, i) => (
                 <div
                   key={item.title}
-                  className={`flex items-center gap-4 ${i % 2 === 1 ? "flex-row-reverse text-right" : ""}`}
+                  className={`flex items-start gap-4 ${i % 2 === 1 ? "flex-row-reverse text-right" : ""}`}
                 >
                   <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full shadow-lg">
                     <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover" />
@@ -218,7 +218,7 @@ export default function HomePage() {
 
         {/* Mobile: third item overlapping the cut, then the button */}
         <div className="relative z-20 -mt-6 px-0 md:hidden">
-          <div className="flex items-center gap-4 text-orange">
+          <div className="flex items-start gap-4 text-orange">
             <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full shadow-lg">
               <img
                 src={MENU_HIGHLIGHTS[2].image}
